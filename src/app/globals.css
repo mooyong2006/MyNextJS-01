@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* เปิดใช้งานการสลับธีมผ่านคลาส .dark ของ next-themes */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ☀️ ธีมกลางวัน (ค่าเริ่มต้น Light Mode) */
+:root {
+  --bg-page: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 50%, #fef2f2 100%);
+  --foreground: #111827;
+  --input-text: #111827;
+  --input-bg: #f3f4f6;
+  --placeholder-text: #6b7280;
+}
+
+/* 🌙 ธีมกลางคืน (Dark Mode - ใช้โทนสีเดิมของคุณ) */
+.dark {
+  --bg-page: linear-gradient(135deg, #09090b 0%, #18181b 50%, #1e1b2e 100%);
+  --foreground: #f3f4f6;
+  --input-text: #f3f4f6;
+  --input-bg: #262626;
+  --placeholder-text: #9ca3af;
+}
+
+@theme inline {
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-prompt), var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bg-page);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-prompt), var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* จัดการสีพื้นหลังและตัวอักษรในช่องกรอกข้อมูลทุกหน้าให้ตัดกันชัดเจนทั้ง 2 ธีม */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea {
+  background-color: var(--input-bg) !important;
+  color: var(--input-text) !important;
+  font-family: var(--font-prompt), var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--placeholder-text) !important;
+  opacity: 1;
+}
+
+/* แก้สีเวลาเบราว์เซอร์จำค่าอัตโนมัติ (Autofill) ให้เข้ากับทั้ง 2 ธีม */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--input-text) !important;
+  -webkit-box-shadow: 0 0 0px 1000px var(--input-bg) inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
